@@ -1,0 +1,90 @@
+[package]
+name = "use-event"
+description = "Feature-gated facade crate for RustUse event primitives."
+publish = true
+autoexamples = false
+authors.workspace = true
+version.workspace = true
+edition.workspace = true
+homepage.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/use-event"
+keywords = ["event", "facade", "primitive", "rustuse"]
+categories = ["data-structures"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["full"]
+id = ["dep:use-event-id"]
+name = ["dep:use-event-name"]
+kind = ["dep:use-event-kind"]
+status = ["dep:use-event-status"]
+source = ["dep:use-event-source"]
+target = ["dep:use-event-target"]
+payload = ["dep:use-event-payload"]
+metadata = ["dep:use-event-metadata"]
+timestamp = ["dep:use-event-timestamp"]
+envelope = [
+    "dep:use-event-envelope",
+    "id",
+    "name",
+    "kind",
+    "source",
+    "target",
+    "metadata",
+    "timestamp",
+]
+handler = ["dep:use-event-handler"]
+dispatch = ["dep:use-event-dispatch"]
+stream = ["dep:use-event-stream"]
+log = ["dep:use-event-log"]
+full = [
+    "id",
+    "name",
+    "kind",
+    "status",
+    "source",
+    "target",
+    "payload",
+    "metadata",
+    "timestamp",
+    "envelope",
+    "handler",
+    "dispatch",
+    "stream",
+    "log",
+]
+
+[dependencies]
+use-event-id = { workspace = true, optional = true }
+use-event-name = { workspace = true, optional = true }
+use-event-kind = { workspace = true, optional = true }
+use-event-status = { workspace = true, optional = true }
+use-event-source = { workspace = true, optional = true }
+use-event-target = { workspace = true, optional = true }
+use-event-payload = { workspace = true, optional = true }
+use-event-metadata = { workspace = true, optional = true }
+use-event-timestamp = { workspace = true, optional = true }
+use-event-envelope = { workspace = true, optional = true }
+use-event-handler = { workspace = true, optional = true }
+use-event-dispatch = { workspace = true, optional = true }
+use-event-stream = { workspace = true, optional = true }
+use-event-log = { workspace = true, optional = true }
+
+[[example]]
+name = "event_facade_basic_usage"
+path = "examples/basic_usage.rs"
+required-features = ["full"]
+
+[[test]]
+name = "event_facade_basic_usage_test"
+path = "tests/basic_usage.rs"
+required-features = ["full"]
+
+[lints]
+workspace = true

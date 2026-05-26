@@ -1,0 +1,38 @@
+[package]
+name = "use-event-envelope"
+description = "Generic event envelope composed from RustUse event primitives."
+publish = true
+authors.workspace = true
+version.workspace = true
+edition.workspace = true
+homepage.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/use-event-envelope"
+keywords = ["event", "envelope", "primitive", "rustuse"]
+categories = ["data-structures"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+use-event-id.workspace = true
+use-event-kind.workspace = true
+use-event-metadata.workspace = true
+use-event-name.workspace = true
+use-event-source.workspace = true
+use-event-target.workspace = true
+use-event-timestamp.workspace = true
+
+[[example]]
+name = "event_envelope_basic_usage"
+path = "examples/basic_usage.rs"
+
+[[test]]
+name = "event_envelope_basic_usage_test"
+path = "tests/basic_usage.rs"
+
+[lints]
+workspace = true

@@ -1,0 +1,29 @@
+[package]
+name = "use-event-target"
+description = "Lightweight event target primitive for RustUse."
+publish = true
+authors.workspace = true
+version.workspace = true
+edition.workspace = true
+homepage.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/use-event-target"
+keywords = ["event", "target", "primitive", "rustuse"]
+categories = ["data-structures"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[example]]
+name = "event_target_basic_usage"
+path = "examples/basic_usage.rs"
+
+[[test]]
+name = "event_target_basic_usage_test"
+path = "tests/basic_usage.rs"
+
+[lints]
+workspace = true

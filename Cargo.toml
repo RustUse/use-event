@@ -1,0 +1,89 @@
+[workspace]
+members = [
+    "crates/use-event",
+    "crates/use-event-id",
+    "crates/use-event-name",
+    "crates/use-event-kind",
+    "crates/use-event-status",
+    "crates/use-event-source",
+    "crates/use-event-target",
+    "crates/use-event-payload",
+    "crates/use-event-metadata",
+    "crates/use-event-timestamp",
+    "crates/use-event-envelope",
+    "crates/use-event-handler",
+    "crates/use-event-dispatch",
+    "crates/use-event-stream",
+    "crates/use-event-log",
+]
+resolver = "2"
+
+[workspace.package]
+authors = ["RustUse Contributors"]
+edition = "2024"
+homepage = "https://rustuse.org/use-event/"
+license = "MIT OR Apache-2.0"
+documentation = "https://rustuse.org/api/workspaces/use-event/"
+publish = false
+repository = "https://github.com/RustUse/use-event"
+rust-version = "1.95.0"
+version = "0.1.0"
+
+[workspace.dependencies]
+use-event = { version = "0.1.0", path = "crates/use-event" }
+use-event-id = { version = "0.1.0", path = "crates/use-event-id" }
+use-event-name = { version = "0.1.0", path = "crates/use-event-name" }
+use-event-kind = { version = "0.1.0", path = "crates/use-event-kind" }
+use-event-status = { version = "0.1.0", path = "crates/use-event-status" }
+use-event-source = { version = "0.1.0", path = "crates/use-event-source" }
+use-event-target = { version = "0.1.0", path = "crates/use-event-target" }
+use-event-payload = { version = "0.1.0", path = "crates/use-event-payload" }
+use-event-metadata = { version = "0.1.0", path = "crates/use-event-metadata" }
+use-event-timestamp = { version = "0.1.0", path = "crates/use-event-timestamp" }
+use-event-envelope = { version = "0.1.0", path = "crates/use-event-envelope" }
+use-event-handler = { version = "0.1.0", path = "crates/use-event-handler" }
+use-event-dispatch = { version = "0.1.0", path = "crates/use-event-dispatch" }
+use-event-stream = { version = "0.1.0", path = "crates/use-event-stream" }
+use-event-log = { version = "0.1.0", path = "crates/use-event-log" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+doc_markdown = "allow"
+derivable_impls = "allow"
+expect_used = "allow"
+missing_const_for_fn = "allow"
+missing_errors_doc = "allow"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+multiple_crate_versions = "allow"
+nursery = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+return_self_not_must_use = "allow"
+todo = "deny"
+unimplemented = "deny"
+unwrap_used = "warn"
+
+[workspace.metadata.rustuse.release]
+publish = false
+versioning = "lockstep-0.x"
+first-publish-candidates = [
+    "use-event-id",
+    "use-event-name",
+    "use-event-kind",
+    "use-event-status",
+    "use-event-source",
+    "use-event-target",
+    "use-event-payload",
+    "use-event-metadata",
+    "use-event-timestamp",
+    "use-event-handler",
+    "use-event-dispatch",
+    "use-event-stream",
+    "use-event-log",
+    "use-event-envelope",
+    "use-event",
+]

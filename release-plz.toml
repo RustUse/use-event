@@ -1,0 +1,117 @@
+[workspace]
+release = false
+release_always = false
+changelog_update = false
+pr_labels = ["release"]
+max_analyze_commits = 2000
+
+[[package]]
+name = "use-event-id"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-name"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-kind"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-status"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-source"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-target"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-payload"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-metadata"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-timestamp"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-handler"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-dispatch"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-stream"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-log"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event-envelope"
+release = true
+version_group = "rustuse-event"
+
+[[package]]
+name = "use-event"
+release = true
+version_group = "rustuse-event"
+changelog_update = true
+changelog_path = "./CHANGELOG.md"
+changelog_include = [
+  "use-event-id",
+  "use-event-name",
+  "use-event-kind",
+  "use-event-status",
+  "use-event-source",
+  "use-event-target",
+  "use-event-payload",
+  "use-event-metadata",
+  "use-event-timestamp",
+  "use-event-handler",
+  "use-event-dispatch",
+  "use-event-stream",
+  "use-event-log",
+  "use-event-envelope",
+]
+
+[changelog]
+header = """# Changelog
+
+## Unreleased
+"""
+protect_breaking_commits = true
+sort_commits = "oldest"
+commit_parsers = [
+  { message = "^feat(?:\\([^)]+\\))?!?: .+", group = "Added" },
+  { message = "^fix(?:\\([^)]+\\))?!?: .+", group = "Fixed" },
+  { message = "^security(?:\\([^)]+\\))?!?: .+", group = "Security" },
+  { message = "^(?:refactor|perf|change)(?:\\([^)]+\\))?!?: .+", group = "Changed" },
+  { message = "^docs(?:\\([^)]+\\))?!?: .+", group = "Documentation" },
+  { message = "^(?:build|ci|chore|deps|test)(?:\\([^)]+\\))?!?: .+", group = "Tooling" },
+  { footer = "^changelog: ?ignore$", skip = true },
+  { message = "^.*", group = "Changed" },
+]
